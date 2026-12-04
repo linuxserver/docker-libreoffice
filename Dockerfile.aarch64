@@ -11,10 +11,8 @@ LABEL maintainer="thelamer"
 
 # title
 ENV TITLE=LibreOffice \
-    NO_GAMEPAD=true \
     PIXELFLUX_WAYLAND=true \
-    SELKIES_DESKTOP=true \
-    NO_FULL=true
+    SELKIES_DESKTOP=true
 
 RUN \
   echo "**** add icon ****" && \
@@ -35,10 +33,6 @@ RUN \
   for LOCALE in $(curl -sL https://raw.githubusercontent.com/thelamer/lang-stash/master/langs); do \
     apk add --no-cache libreoffice-lang-$(echo ${LOCALE}| tr '[:upper:]' '[:lower:]') || apk add --no-cache libreoffice-lang-$(echo ${LOCALE}| head -c2); \
   done && \
-  echo "**** openbox tweaks ****" && \
-  sed -i \
-    's/NLMC/NLIMC/g' \
-    /etc/xdg/openbox/rc.xml && \
   sed -i \
     '/Icon=/c Icon=xterm-color_48x48' \
     /usr/share/applications/st.desktop && \
